@@ -19,7 +19,7 @@ export default tseslint.config(
     ignores: ['eslint.config.js'],
     languageOptions: {
       parserOptions: {
-        project: true, // Use tsconfig.json from the root
+        project: ['./tsconfig.json', './tsconfig.test.json'],
         tsconfigRootDir: import.meta.dirname, // Correctly set root directory for TS project parsing
       },
       globals: {

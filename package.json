@@ -19,7 +19,8 @@
     "lint": "eslint \"src/**/*.{js,ts,jsx,tsx}\"",
     "format": "prettier --write \"src/**/*.{js,ts,jsx,tsx,json,md}\"",
     "check-types": "tsc --noEmit",
-    "prepare": "husky"
+    "prepare": "husky",
+    "test": "vitest run"
   },
   "keywords": [],
   "author": "",
@@ -47,7 +48,8 @@
     "semantic-release": "^24.2.3",
     "tsc-alias": "^1.8.15",
     "typescript": "^5.8.3",
-    "typescript-eslint": "^8.31.0"
+    "typescript-eslint": "^8.31.0",
+    "vitest": "^5.0.5"
   },
   "dependencies": {
     "@inkjs/ui": "^2.0.0",
