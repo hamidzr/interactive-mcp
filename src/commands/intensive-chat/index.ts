@@ -76,17 +76,8 @@ export async function startIntensiveChatSession(
   let childProcess: ChildProcess;
 
   if (platform === 'darwin') {
-    // macOS
-    // Escape potential special characters in paths/payload for the shell command
-    // For the shell command executed by 'do script', we primarily need to handle spaces
-    // or other characters that might break the command if paths aren't quoted.
-    // The `${...}` interpolation within backticks handles basic variable insertion.
-    // Quoting the paths within nodeCommand handles spaces.
-    const escapedScriptPath = uiScriptPath; // Keep original path, rely on quotes below
-    const escapedPayload = payload; // Keep original payload, rely on quotes below
-
-    // Construct the command string directly for the shell. Quotes handle paths with spaces.
-    const nodeCommand = `exec node "${escapedScriptPath}" "${escapedPayload}"; exit 0`;
+    // macOS: run the UI via Terminal.app; quotes handle paths with spaces
+    const nodeCommand = `exec node "${uiScriptPath}" "${payload}"; exit 0`;
 
     // Escape the node command for osascript's AppleScript string:
     // 1. Escape existing backslashes (\ -> \\)
@@ -106,16 +97,8 @@ export async function startIntensiveChatSession(
       shell: true,
       detached: true,
     });
-  } else if (platform === 'win32') {
-    // Windows
-    childProcess = spawn('node', [uiScriptPath, payload], {
-      stdio: ['ignore', 'ignore', 'ignore'],
-      shell: true,
-      detached: true,
-      windowsHide: false,
-    });
   } else {
-    // Linux or other - use original method (might not pop up window)
+    // Windows, Linux or other (Linux might not pop up a window)
     childProcess = spawn('node', [uiScriptPath, payload], {
       stdio: ['ignore', 'ignore', 'ignore'],
       shell: true,
